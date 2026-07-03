@@ -1,12 +1,8 @@
 import { createClient } from "@supabase/supabase-js";
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+const SUPABASE_PROJECT_ID = "ddalkphezdxhpdidvqut";
+const SUPABASE_URL = `https://${SUPABASE_PROJECT_ID}.supabase.co`;
+const SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_PtUk9MeSuuFl-i40oTzPuA_PlS_ah0g";
 
-if (!supabaseUrl || !supabaseAnonKey) {
-  console.warn(
-    "Supabase 환경변수가 설정되지 않았습니다. .env.local 파일을 확인해주세요."
-  );
-}
-
-export const supabase = createClient(supabaseUrl ?? "", supabaseAnonKey ?? "");
+export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
